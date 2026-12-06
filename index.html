@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>계좌이체 안내 · 수협은행 홍창표</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="계좌이체 안내 · 수협은행 (홍창표)" />
+  <meta property="og:description" content="수협은행 001076454556 · 토스 바로 송금 및 계좌번호 복사" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: #f3f5f9;
+      color: #111827;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.08);
+      padding: 28px 24px 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: #eef4ff;
+      color: #1d4ed8;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .desc {
+      font-size: 14px;
+      color: #6b7280;
+      margin-bottom: 20px;
+    }
+    .account-box {
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: #4b5563;
+      margin-bottom: 8px;
+    }
+    .row strong {
+      color: #111827;
+      font-weight: 700;
+    }
+    .account-num {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #111827;
+      margin: 10px 0 14px;
+      word-break: break-all;
+      user-select: all;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-copy {
+      background: #111827;
+      color: #ffffff;
+    }
+    .divider {
+      text-align: center;
+      font-size: 12px;
+      color: #9ca3af;
+      margin: 18px 0 12px;
+      position: relative;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-toss {
+      background: #3182f6;
+      color: #ffffff;
+    }
+    .note {
+      margin-top: 16px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #6b7280;
+      text-align: center;
+    }
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(17, 24, 39, 0.92);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">수협은행 계좌이체</span>
+    <h1>홍창표 님께 송금하기</h1>
+    <p class="desc">사용하시는 앱을 고르거나 계좌번호를 복사해 주세요.</p>
+
+    <section class="account-box">
+      <div class="row">
+        <span>은행</span>
+        <strong>수협은행</strong>
+      </div>
+      <div class="row">
+        <span>예금주</span>
+        <strong>홍창표</strong>
+      </div>
+      <div class="account-num" id="acc">001076454556</div>
+      <button type="button" class="btn btn-copy" onclick="copyAccount()">계좌번호 복사하기</button>
+    </section>
+
+    <div class="divider">앱으로 바로 열기 (은행·계좌 자동 입력)</div>
+
+    <div class="actions">
+      <a class="btn btn-toss" href="supertoss://send?bank=%EC%88%98%ED%98%91&accountNo=001076454556&origin=qr">토스로 바로 송금</a>
+    </div>
+
+    <p class="note">
+      다른 은행 앱(수협·국민·신한·우리 등)을 쓰시는 경우<br />
+      위에서 <strong>계좌번호 복사하기</strong>를 누른 뒤 은행 앱에서 붙여넣어 주세요.
+    </p>
+  </main>
+
+  <div class="toast" id="toast">계좌번호 001076454556 복사 완료!</div>
+
+  <script>
+    function showToast() {
+      var el = document.getElementById('toast');
+      el.classList.add('show');
+      setTimeout(function () { el.classList.remove('show'); }, 2200);
+    }
+    function copyAccount() {
+      var text = '001076454556';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showToast).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+      function fallbackCopy() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast();
+      }
+    }
+  </script>
+</body>
+</html>
