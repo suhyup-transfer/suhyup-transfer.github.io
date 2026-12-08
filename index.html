@@ -2,13 +2,15 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>계좌이체 안내 · 수협은행 홍창표</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>내 은행을 누르면 바로 송금 · 수협은행 홍창표</title>
+  <meta name="theme-color" content="#f3f5f9" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="계좌이체 안내 · 수협은행 (홍창표)" />
-  <meta property="og:description" content="수협은행 001076454556 · 토스 바로 송금 및 계좌번호 복사" />
+  <meta property="og:description" content="수협은행 001076454556 · 내 은행을 누르면 앱이 열리고 계좌번호가 자동으로 복사됩니다" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
       background: #f3f5f9;
@@ -17,15 +19,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 20px 16px 28px;
     }
     .card {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       background: #ffffff;
       border-radius: 24px;
       box-shadow: 0 12px 32px rgba(17, 24, 39, 0.08);
-      padding: 28px 24px 24px;
+      padding: 26px 22px 22px;
     }
     .badge {
       display: inline-block;
@@ -44,16 +46,16 @@
       margin-bottom: 6px;
     }
     .desc {
-      font-size: 14px;
+      font-size: 13.5px;
       color: #6b7280;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .account-box {
       background: #f8fafc;
       border: 1px solid #e5e7eb;
       border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 16px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
     }
     .row {
       display: flex;
@@ -61,20 +63,18 @@
       align-items: center;
       font-size: 14px;
       color: #4b5563;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
-    .row strong {
-      color: #111827;
-      font-weight: 700;
-    }
+    .row strong { color: #111827; font-weight: 700; }
     .account-num {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 800;
       letter-spacing: 0.03em;
       color: #111827;
-      margin: 10px 0 14px;
+      margin: 9px 0 13px;
       word-break: break-all;
       user-select: all;
+      -webkit-user-select: all;
     }
     .btn {
       display: flex;
@@ -84,121 +84,442 @@
       width: 100%;
       border: none;
       border-radius: 14px;
-      padding: 15px 16px;
-      font-size: 16px;
+      padding: 14px 16px;
+      font-size: 15.5px;
       font-weight: 700;
+      font-family: inherit;
       cursor: pointer;
       text-decoration: none;
       transition: transform 0.08s ease, opacity 0.15s ease;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-copy {
-      background: #111827;
-      color: #ffffff;
+    .btn-copy { background: #111827; color: #ffffff; }
+
+    .banks h2 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 5px;
     }
-    .divider {
-      text-align: center;
-      font-size: 12px;
-      color: #9ca3af;
-      margin: 18px 0 12px;
+    .banks .sub {
+      font-size: 13.5px;
+      color: #6b7280;
+      line-height: 1.45;
+      margin-bottom: 4px;
+    }
+    .bank-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      padding-top: 16px;
+    }
+    .bank {
       position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 74px;
+      padding: 7px;
+      background: #fbfcfe;
+      border: 1px solid #eaeef4;
+      border-radius: 16px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
     }
-    .actions {
+    .bank:active { transform: scale(0.95); background: #f2f5fa; border-color: #d8dfe9; }
+    .ib {
+      width: 100%;
+      max-width: 56px;
+      height: 56px;
+      border-radius: 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.07);
+      line-height: 1;
+      text-align: center;
     }
-    .btn-toss {
-      background: #3182f6;
+    .ib svg { display: block; }
+    /* 토스 */
+    .ib-toss { background: #f1f4f9; }
+    /* 카카오뱅크 */
+    .ib-kakao { background: #ffe400; color: #1e1719; font-weight: 900; font-size: 30px; letter-spacing: -0.04em; padding-bottom: 2px; }
+    /* KB국민은행 */
+    .ib-kb { background: #ffbc00; color: #1b1b1b; }
+    .ib-kb .kb-mark { font-size: 21px; font-weight: 800; font-style: italic; letter-spacing: -0.06em; }
+    .ib-kb .kb-txt { font-size: 6.5px; font-weight: 800; margin-top: 2px; letter-spacing: -0.03em; }
+    /* 신한 SOL */
+    .ib-shinhan { background: linear-gradient(160deg, #0b7bff 0%, #0a49d6 100%); color: #ffffff; }
+    .ib-shinhan .sol-super { font-size: 8.5px; font-weight: 600; letter-spacing: -0.02em; }
+    .ib-shinhan .sol-main { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; margin-top: 1px; }
+    /* 우리 WON */
+    .ib-woori { background: #ffffff; border: 1px solid #e6ebf2; }
+    .ib-woori .woori-mark { position: relative; width: 30px; height: 15px; margin-bottom: 3px; }
+    .ib-woori .woori-mark i { position: absolute; top: 0; width: 15px; height: 15px; border-radius: 50%; }
+    .ib-woori .woori-mark i:first-child { left: 0; background: #7cc4e8; }
+    .ib-woori .woori-mark i:last-child { left: 13px; background: #0b4da2; }
+    .ib-woori .woori-txt { font-size: 10px; font-weight: 800; color: #0b4da2; letter-spacing: 0.02em; }
+    /* 하나원큐 */
+    .ib-hana { background: #00857c; color: #ffffff; }
+    .ib-hana .hana-mark { font-size: 20px; font-weight: 800; letter-spacing: -0.05em; }
+    .ib-hana .hana-txt { font-size: 6.5px; font-weight: 700; margin-top: 2px; letter-spacing: -0.03em; }
+    /* NH 스마트뱅킹 */
+    .ib-nh { background: linear-gradient(160deg, #2f7ee0 0%, #0b3f96 100%); color: #ffffff; }
+    .ib-nh .nh-l1 { font-size: 10.5px; font-weight: 800; letter-spacing: 0.01em; }
+    .ib-nh .nh-l2, .ib-nh .nh-l3 { font-size: 8.5px; font-weight: 800; margin-top: 1.5px; letter-spacing: -0.02em; }
+    /* 케이뱅크 */
+    .ib-kbank { background: #14276b; color: #ffffff; font-size: 27px; font-weight: 800; }
+
+    .pill {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      background: #111827;
       color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      padding: 3.5px 8px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(17, 24, 39, 0.18);
+      pointer-events: none;
+    }
+    .hint {
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #8b95a1;
+      text-align: center;
+    }
+    .fallback {
+      margin-top: 14px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 14px;
+      padding: 13px 14px;
+      text-align: left;
+    }
+    .fallback strong { display: block; font-size: 13.5px; color: #9a3412; margin-bottom: 3px; }
+    .fallback p { font-size: 12.5px; line-height: 1.5; color: #9a3412; }
+    .fallback button {
+      margin-top: 9px;
+      width: 100%;
+      border: 1px solid #fdba74;
+      background: #ffffff;
+      color: #9a3412;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px;
+      border-radius: 10px;
+      cursor: pointer;
     }
     .note {
-      margin-top: 16px;
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: #6b7280;
+      margin-top: 18px;
+      font-size: 12px;
+      color: #9ca3af;
       text-align: center;
     }
     .toast {
       position: fixed;
-      bottom: 28px;
+      bottom: 26px;
       left: 50%;
       transform: translateX(-50%) translateY(16px);
-      background: rgba(17, 24, 39, 0.92);
+      max-width: min(92vw, 460px);
+      width: max-content;
+      background: rgba(17, 24, 39, 0.94);
       color: #ffffff;
-      padding: 11px 18px;
-      border-radius: 999px;
-      font-size: 14px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-size: 13px;
       font-weight: 600;
+      line-height: 1.42;
+      text-align: center;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 10;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
   <main class="card">
     <span class="badge">수협은행 계좌이체</span>
     <h1>홍창표 님께 송금하기</h1>
-    <p class="desc">사용하시는 앱을 고르거나 계좌번호를 복사해 주세요.</p>
+    <p class="desc">사용하시는 은행을 누르면 앱이 열리고 계좌번호가 복사돼요.</p>
 
     <section class="account-box">
-      <div class="row">
-        <span>은행</span>
-        <strong>수협은행</strong>
-      </div>
-      <div class="row">
-        <span>예금주</span>
-        <strong>홍창표</strong>
-      </div>
+      <div class="row"><span>은행</span><strong>수협은행</strong></div>
+      <div class="row"><span>예금주</span><strong>홍창표</strong></div>
       <div class="account-num" id="acc">001076454556</div>
-      <button type="button" class="btn btn-copy" onclick="copyAccount()">계좌번호 복사하기</button>
+      <button type="button" class="btn btn-copy" id="copyBtn">계좌번호 복사하기</button>
     </section>
 
-    <div class="divider">앱으로 바로 열기 (은행·계좌 자동 입력)</div>
+    <section class="banks">
+      <h2>내 은행을 누르면 바로 송금</h2>
+      <p class="sub">은행 앱이 열리고, 계좌번호는 자동으로 복사돼요</p>
 
-    <div class="actions">
-      <a class="btn btn-toss" href="supertoss://send?bank=%EC%88%98%ED%98%91&accountNo=001076454556&origin=qr">토스로 바로 송금</a>
-    </div>
+      <div class="fallback" id="fallback" hidden>
+        <strong id="fallbackTitle">은행 앱이 열리지 않았어요</strong>
+        <p>계좌번호는 복사돼 있어요. 은행 앱 송금 화면에 붙여넣어 주세요.</p>
+        <button type="button" id="fallbackCopy">계좌번호 다시 복사</button>
+      </div>
 
-    <p class="note">
-      다른 은행 앱(수협·국민·신한·우리 등)을 쓰시는 경우<br />
-      위에서 <strong>계좌번호 복사하기</strong>를 누른 뒤 은행 앱에서 붙여넣어 주세요.
-    </p>
+      <div class="bank-grid" id="bankGrid">
+        <button type="button" class="bank" data-bank="toss" aria-label="토스로 송금" title="토스">
+          <span class="ib ib-toss" aria-hidden="true">
+            <svg viewBox="4 4 16 16" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.8764 7.6287L13.54 4.28452C13.5684 4.11488 13.4379 3.96343 13.2791 4.00583C12.3149 4.18758 11.311 4.50867 10.3128 4.96305C5.8321 6.99258 3.12101 10.9608 4.26103 13.8324C5.12313 15.9831 7.90229 16.904 11.1295 16.3708L10.4602 19.715C10.4319 19.8847 10.5623 20.0361 10.7211 19.9937C11.6853 19.812 12.6892 19.4909 13.6875 19.0304C18.1682 17.007 20.8736 13.0388 19.7336 10.155C18.8771 8.01038 16.098 7.08951 12.8707 7.6287" fill="#3182F6"/>
+            </svg>
+          </span>
+          <span class="pill">계좌 자동입력</span>
+        </button>
+
+        <button type="button" class="bank" data-bank="kakaobank" aria-label="카카오뱅크로 송금" title="카카오뱅크">
+          <span class="ib ib-kakao" aria-hidden="true">B</span>
+        </button>
+
+        <button type="button" class="bank" data-bank="kb" aria-label="KB국민은행으로 송금" title="KB국민은행">
+          <span class="ib ib-kb" aria-hidden="true">
+            <span class="kb-mark">Kb</span>
+            <span class="kb-txt">KB국민은행</span>
+          </span>
+        </button>
+
+        <button type="button" class="bank" data-bank="shinhan" aria-label="신한 SOL로 송금" title="신한 SOL">
+          <span class="ib ib-shinhan" aria-hidden="true">
+            <span class="sol-super">super</span>
+            <span class="sol-main">SOL</span>
+          </span>
+        </button>
+
+        <button type="button" class="bank" data-bank="woori" aria-label="우리 WON으로 송금" title="우리 WON">
+          <span class="ib ib-woori" aria-hidden="true">
+            <span class="woori-mark"><i></i><i></i></span>
+            <span class="woori-txt">WON</span>
+          </span>
+        </button>
+
+        <button type="button" class="bank" data-bank="hana" aria-label="하나원큐로 송금" title="하나원큐">
+          <span class="ib ib-hana" aria-hidden="true">
+            <span class="hana-mark">1Q</span>
+            <span class="hana-txt">하나원큐</span>
+          </span>
+        </button>
+
+        <button type="button" class="bank" data-bank="nh" aria-label="NH 스마트뱅킹으로 송금" title="NH 스마트뱅킹">
+          <span class="ib ib-nh" aria-hidden="true">
+            <span class="nh-l1">NH</span>
+            <span class="nh-l2">스마트</span>
+            <span class="nh-l3">뱅킹</span>
+          </span>
+        </button>
+
+        <button type="button" class="bank" data-bank="kbank" aria-label="케이뱅크로 송금" title="케이뱅크">
+          <span class="ib ib-kbank" aria-hidden="true">K</span>
+        </button>
+      </div>
+
+      <p class="hint">앱이 열리지 않으면 은행 앱 송금 화면에<br />계좌번호를 붙여넣어 주세요.</p>
+    </section>
+
+    <p class="note">수협은행 001076454556 · 예금주 홍창표</p>
   </main>
 
-  <div class="toast" id="toast">계좌번호 001076454556 복사 완료!</div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    function showToast() {
-      var el = document.getElementById('toast');
-      el.classList.add('show');
-      setTimeout(function () { el.classList.remove('show'); }, 2200);
-    }
-    function copyAccount() {
-      var text = '001076454556';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(showToast).catch(fallbackCopy);
-      } else {
-        fallbackCopy();
+    (function () {
+      var ACCOUNT = '001076454556';
+      var BANKS = {
+        toss: {
+          label: '토스',
+          ios: 'supertoss://send?bankCode=007&accountNo=' + ACCOUNT,
+          android: 'intent://send?bankCode=007&accountNo=' + ACCOUNT + '#Intent;scheme=supertoss;package=viva.republica.toss;end'
+        },
+        kakaobank: {
+          label: '카카오뱅크',
+          copyText: '카카오뱅크 ' + ACCOUNT,
+          ios: 'kakaobank://home',
+          android: 'intent://home#Intent;scheme=kakaobank;package=com.kakaobank.channel;end'
+        },
+        kb: {
+          label: 'KB국민은행',
+          ios: 'kbbank://',
+          android: 'intent://call?cmd=move_to&id=web&url=/mquics?page=#Intent;scheme=kbbank;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.kbstar.kbbank;end'
+        },
+        shinhan: {
+          label: '신한 SOL',
+          ios: 'shinhansol://',
+          android: 'intent://applink#Intent;scheme=shinhansol;package=com.shinhan.sbanking;end'
+        },
+        woori: {
+          label: '우리 WON',
+          ios: 'NewSmartPib://',
+          android: 'intent://com.wooribank.smart.npib#Intent;scheme=wooribank;package=com.wooribank.smart.npib;end'
+        },
+        hana: {
+          label: '하나원큐',
+          ios: 'hanabank-oqf://',
+          android: 'intent://#Intent;scheme=hanabank-oqf;package=com.hanabank.oqf;end'
+        },
+        nh: {
+          label: 'NH 스마트뱅킹',
+          ios: 'newnhsmartbanking://',
+          android: 'intent://#Intent;scheme=newnhsmartbanking;package=nh.smart.banking;end'
+        },
+        kbank: {
+          label: '케이뱅크',
+          ios: 'ukbanksmartbankweb://',
+          android: 'intent://ukbanksmartbankweb?{"menuid":"PBKMAN000100"}#Intent;scheme=ukbanksmartbankweb;package=com.kbankwith.smartbank;end'
+        }
+      };
+
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+      function toast(msg, ms) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, ms || 3200);
       }
-      function fallbackCopy() {
+
+      function legacyCopy(text) {
         var ta = document.createElement('textarea');
         ta.value = text;
+        ta.setAttribute('readonly', '');
         ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '0';
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.focus();
         ta.select();
-        try { document.execCommand('copy'); } catch (e) {}
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
         document.body.removeChild(ta);
-        showToast();
+        return ok;
       }
-    }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            return navigator.clipboard.writeText(text).then(
+              function () { return true; },
+              function () { return legacyCopy(text); }
+            );
+          } catch (e) { /* fall through */ }
+        }
+        return Promise.resolve(legacyCopy(text));
+      }
+
+      function copyAccount(showToast) {
+        var text = ACCOUNT;
+        var p = copyText(text);
+        if (showToast) {
+          p.then(function (ok) {
+            toast(ok ? '계좌번호가 복사되었어요' : '복사가 안 됐어요 · 화면의 계좌번호를 확인해 주세요', 2200);
+          });
+        }
+        return p;
+      }
+
+      var copyBtn = document.getElementById('copyBtn');
+      copyBtn.addEventListener('click', function () { copyAccount(true); });
+
+      var fallbackBox = document.getElementById('fallback');
+      var fallbackTitle = document.getElementById('fallbackTitle');
+      document.getElementById('fallbackCopy').addEventListener('click', function () {
+        copyAccount(true);
+      });
+
+      function fallbackUrlFor(key) {
+        return location.origin + location.pathname + (location.pathname.indexOf('?') === -1 ? '?' : '&') +
+          'deeplink_failed=' + encodeURIComponent(key);
+      }
+
+      function withFallback(intentUrl, fbUrl) {
+        // Android: let Chrome open the fallback page when the app is not installed.
+        if (intentUrl.indexOf('S.browser_fallback_url=') !== -1) return intentUrl;
+        return intentUrl.replace(/;end$/, ';S.browser_fallback_url=' + encodeURIComponent(fbUrl) + ';end');
+      }
+
+      function armIosFallback(key) {
+        var done = false;
+        var timer = setTimeout(function () {
+          if (done || document.hidden) return;
+          showFallback(key);
+        }, 1800);
+        function clear() {
+          done = true;
+          clearTimeout(timer);
+          document.removeEventListener('visibilitychange', onChange);
+          window.removeEventListener('pagehide', clear);
+        }
+        function onChange() { if (document.hidden) clear(); }
+        document.addEventListener('visibilitychange', onChange);
+        window.addEventListener('pagehide', clear);
+      }
+
+      function showFallback(key) {
+        var b = BANKS[key];
+        fallbackTitle.textContent = (b ? b.label : '은행') + ' 앱이 열리지 않았어요';
+        fallbackBox.hidden = false;
+        try { fallbackBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+      }
+
+      function openBank(key) {
+        var b = BANKS[key];
+        if (!b) return;
+
+        var ua = navigator.userAgent.toLowerCase();
+        var isIos = /iphone|ipad|ipod/.test(ua) || (/macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+        var isAndroid = /android/.test(ua);
+        var isMobile = isIos || isAndroid;
+
+        var copied = copyText(b.copyText || ACCOUNT);
+
+        if (!isMobile) {
+          copied.then(function (ok) {
+            toast(ok
+              ? '계좌번호가 복사되었어요 · 모바일에서 은행 앱으로 송금해 주세요'
+              : '모바일에서 은행 앱으로 송금해 주세요', 3600);
+          });
+          return;
+        }
+
+        var fbUrl = fallbackUrlFor(key);
+        var target = isAndroid ? withFallback(b.android, fbUrl) : b.ios;
+
+        toast(b.label + ' 앱을 여는 중…', 2600);
+        copied.then(function (ok) {
+          if (!ok) toast('복사가 안 됐어요 · 화면의 계좌번호를 확인해 주세요', 3200);
+        });
+
+        if (isIos) armIosFallback(key);
+
+        setTimeout(function () { window.location.href = target; }, 90);
+      }
+
+      var grid = document.getElementById('bankGrid');
+      grid.addEventListener('click', function (ev) {
+        var btn = ev.target.closest ? ev.target.closest('.bank') : null;
+        if (!btn) return;
+        openBank(btn.getAttribute('data-bank'));
+      });
+
+      var failed = new URLSearchParams(location.search).get('deeplink_failed');
+      if (failed) {
+        showFallback(failed);
+        toast('계좌번호는 복사돼 있어요 · 앱 송금 화면에 붙여넣기 해주세요', 4200);
+      }
+    })();
   </script>
 </body>
 </html>
