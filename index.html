@@ -170,10 +170,11 @@
     .ib-hana { background: #00857c; color: #ffffff; }
     .ib-hana .hana-mark { font-size: 20px; font-weight: 800; letter-spacing: -0.05em; }
     .ib-hana .hana-txt { font-size: 6.5px; font-weight: 700; margin-top: 2px; letter-spacing: -0.03em; }
-    /* NH 스마트뱅킹 */
+    /* NH 콕뱅크 */
     .ib-nh { background: linear-gradient(160deg, #2f7ee0 0%, #0b3f96 100%); color: #ffffff; }
     .ib-nh .nh-l1 { font-size: 10.5px; font-weight: 800; letter-spacing: 0.01em; }
-    .ib-nh .nh-l2, .ib-nh .nh-l3 { font-size: 8.5px; font-weight: 800; margin-top: 1.5px; letter-spacing: -0.02em; }
+    .ib-nh .nh-l2 { font-size: 9px; font-weight: 800; margin-top: 2px; letter-spacing: -0.03em; }
+    .ib-nh .nh-l3 { font-size: 8.5px; font-weight: 800; margin-top: 1.5px; letter-spacing: -0.02em; }
     /* 케이뱅크 */
     .ib-kbank { background: #14276b; color: #ffffff; font-size: 27px; font-weight: 800; }
 
@@ -319,11 +320,10 @@
           </span>
         </button>
 
-        <button type="button" class="bank" data-bank="nh" aria-label="NH 스마트뱅킹으로 송금" title="NH 스마트뱅킹">
+        <button type="button" class="bank" data-bank="nh" aria-label="NH 콕뱅크로 송금" title="NH 콕뱅크">
           <span class="ib ib-nh" aria-hidden="true">
             <span class="nh-l1">NH</span>
-            <span class="nh-l2">스마트</span>
-            <span class="nh-l3">뱅킹</span>
+            <span class="nh-l2">콕뱅크</span>
           </span>
         </button>
 
@@ -376,9 +376,9 @@
           android: 'intent://#Intent;scheme=hanabank-oqf;package=com.hanabank.oqf;end'
         },
         nh: {
-          label: 'NH 스마트뱅킹',
-          ios: 'newnhsmartbanking://',
-          android: 'intent://#Intent;scheme=newnhsmartbanking;package=nh.smart.banking;end'
+          label: 'NH 콕뱅크',
+          ios: 'nhcok://',
+          android: 'intent://#Intent;scheme=nhcok;package=nh.smart.nhcok;end'
         },
         kbank: {
           label: '케이뱅크',
